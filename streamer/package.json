@@ -1,0 +1,11 @@
+{
+  "name": "device-streamer",
+  "version": "1.0.0",
+  "description": "机器狗视频推流模拟器",
+  "main": "stream.js",
+  "dependencies": {
+    "@livekit/rtc-node": "^0.13.25",
+    "livekit-client": "^2.0.0",
+    "livekit-server-sdk": "^2.15.1"
+  }
+}

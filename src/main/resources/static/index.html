@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机器狗实时视频监控系统</title>
+    <link rel="stylesheet" href="/css/style.css?v=20260505-intercom">
+    <script src="js/livekit-client.umd.min.js"></script>
+    <script src="js/sockjs.min.js"></script>
+    <script src="js/stomp.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🐕 机器狗实时视频监控系统</h1>
+        <div class="stats">
+            <span>设备总数: <strong id="total-count">0</strong></span>
+            <span>在线设备: <strong id="online-count">0</strong></span>
+            <span>正在观看: <strong id="watching-count">0</strong></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="left-panel">
+            <h2>设备列表</h2>
+            <div id="device-list" class="device-list">
+                <p class="empty-tip">暂无设备上线</p>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <h2>实时视频</h2>
+            <div class="panel-toolbar">
+                <p>可同时播放三路设备视频，点击左侧设备即可开始或停止观看。</p>
+                <div class="video-controls" id="video-controls" style="display: none;">
+                    <button id="btn-stop-all" class="btn btn-danger">停止全部观看</button>
+                </div>
+                <div class="intercom-controls">
+                    <button id="btn-start-intercom" class="btn btn-success" disabled>开始对讲</button>
+                    <button id="btn-stop-intercom" class="btn btn-warning" disabled>停止对讲</button>
+                </div>
+            </div>
+            <div id="video-grid" class="video-grid">
+                <div class="video-wall-empty">
+                    <p>请选择设备开始观看</p>
+                    <span>当前页面最多同时播放三路设备视频</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>WebSocket状态: <span id="ws-status" class="status disconnected">未连接</span></p>
+    </footer>
+</div>
+
+<script src="js/app.js?v=20260505-intercom"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: webrtc-signaling-server
+
+mqtt:
+  url: tcp://192.168.124.204:1883
+  username: admin
+  password: public
+  client-id: signaling-server
+  timeout: 30
+  keep-alive: 60
+
+livekit:
+  host: http://192.168.124.204:7880
+  api-key: devkey
+  api-secret: secret
+  ws-url: ws://192.168.124.204:7880
+
+device:
+  heartbeat-timeout: 60000
+  heartbeat-check-interval: 30000
+
+logging:
+  level:
+    root: INFO
+    com.example.webrtc: DEBUG
